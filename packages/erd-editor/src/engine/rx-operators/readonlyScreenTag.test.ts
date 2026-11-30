@@ -6,7 +6,7 @@ import {
   ChangeActionTypes,
   ReadonlyIgnoreActionTypes,
   ScreenSettingActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import type { ScreenBaseline } from '@/engine/modules/editor/state';
 import { readonlyScreenTag } from '@/engine/rx-operators/readonlyScreenTag';
 import { RootState } from '@/engine/state';

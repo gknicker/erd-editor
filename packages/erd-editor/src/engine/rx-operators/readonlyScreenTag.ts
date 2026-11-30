@@ -1,7 +1,7 @@
 import { AnyAction } from '@dineug/r-html';
 import { Observable } from 'rxjs';
 
-import { ScreenSettingActionTypes } from '@/engine/actions';
+import { ScreenSettingActionTypes } from '@/engine/action-types';
 import {
   changeZoomLevelAction,
   scrollToAction,

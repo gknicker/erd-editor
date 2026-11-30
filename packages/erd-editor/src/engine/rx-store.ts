@@ -25,7 +25,7 @@ import {
   StreamRegroupColorActionTypes,
   StreamRegroupMoveActionTypes,
   StreamRegroupScrollActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import { slotOf } from '@/engine/clock';
 import { EngineContext } from '@/engine/context';
 import { createHistory, History, HistoryOptions } from '@/engine/history';

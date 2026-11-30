@@ -1,6 +1,6 @@
 import { query } from '@dineug/erd-editor-schema';
 
-import type { ActionType } from '@/engine/actions';
+import type { ActionType } from '@/engine/action-types';
 import { RootState } from '@/engine/state';
 import { ValuesType } from '@/internal-types';
 import { isMemoShown } from '@/utils/memo';

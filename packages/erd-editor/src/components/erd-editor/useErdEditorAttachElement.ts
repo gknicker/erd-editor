@@ -6,7 +6,7 @@ import { AppContext, appDestroy } from '@/components/appContext';
 import { useLocaleHost } from '@/components/element-host/localeHost';
 import { useThemeHost } from '@/components/element-host/themeHost';
 import { DatabaseVendorToDatabase } from '@/constants/sql/database';
-import { EDIT_OPEN_KEYS } from '@/engine/actions';
+import { EDIT_OPEN_KEYS } from '@/engine/action-types';
 import { documentJsonOf, runtimeJsonOf } from '@/engine/documentJson';
 import {
   changeHandToolAction,

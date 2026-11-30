@@ -21,7 +21,7 @@ import {
   SharedActionTypes,
   SharedFollowingActionTypes,
   StreamActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import { Clock } from '@/engine/clock';
 import { createEngineContext } from '@/engine/context';
 import { createHistory, type History } from '@/engine/history';

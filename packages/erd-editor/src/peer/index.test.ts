@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { MEMO_MIN_HEIGHT, TABLE_GROUP_MIN_WIDTH } from '@/constants/layout';
 import { Database, DDLScriptPosition, Show } from '@/constants/schema';
 import { DatabaseVendorList } from '@/constants/sql/database';
-import { ChangeActionTypes } from '@/engine/actions';
+import { ChangeActionTypes } from '@/engine/action-types';
 import { createEngineContext } from '@/engine/context';
 import { actions as dictionaryActions } from '@/engine/modules/dictionary/atom.actions';
 import {

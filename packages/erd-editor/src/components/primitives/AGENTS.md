@@ -33,7 +33,7 @@
 | `src/utils/keyboard-shortcut/index.ts` | `stopsAtPanel`, the filter a tree's host stops presses with |
 | `src/engine/modules/editor/generator.actions.ts` | `changeColorAllAction$` and `removeColorAllAction$` |
 | `src/engine/modules/editor/utils/color.ts` | `hasColoredSelection` and `getDocumentColors` |
-| `src/engine/actions.ts` | `StreamRegroupColorActionTypes` |
+| `src/engine/action-types.ts` | `StreamRegroupColorActionTypes` |
 | `src/utils/tableColor.ts` | `toOpaqueHex` |
 | `src/themes/radix-ui-theme.ts` | `Palette`, whose light step 9 the presets take |
 | `src/styles/reset.styles.ts` | Takes the outline off buttons and fields |

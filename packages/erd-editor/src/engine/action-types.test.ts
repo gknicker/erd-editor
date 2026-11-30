@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vite-plus/test';
 import { Open } from '@/constants/open';
 import { LockSettingType, LockSettingTypeList } from '@/constants/schema';
 import {
-  actions,
   type ActionType,
   ChangeActionTypes,
   ClockActionTypes,
@@ -27,37 +26,63 @@ import {
   StreamRegroupMoveActionTypes,
   StreamRegroupScrollActionTypes,
   ViewIgnoreActionTypes,
-} from '@/engine/actions';
-import { Clock } from '@/engine/clock';
+} from '@/engine/action-types';
 import {
   pushStreamHistoryMap,
   pushUndoHistoryMap,
 } from '@/engine/history.actions';
 import { ActionType as DictionaryActionType } from '@/engine/modules/dictionary/actions';
-import { dictionaryReducers } from '@/engine/modules/dictionary/atom.actions';
+import {
+  actions as dictionaryActions,
+  dictionaryReducers,
+} from '@/engine/modules/dictionary/atom.actions';
 import { ActionType as EditorActionType } from '@/engine/modules/editor/actions';
 import {
+  actions as editorActions,
   editorReducers,
   getLWWAction,
   mergeLWWAction,
 } from '@/engine/modules/editor/atom.actions';
 import { ActionType as IndexActionType } from '@/engine/modules/index/actions';
-import { indexReducers } from '@/engine/modules/index/atom.actions';
+import {
+  actions as indexActions,
+  indexReducers,
+} from '@/engine/modules/index/atom.actions';
 import { ActionType as IndexColumnActionType } from '@/engine/modules/index-column/actions';
-import { indexColumnReducers } from '@/engine/modules/index-column/atom.actions';
+import {
+  actions as indexColumnActions,
+  indexColumnReducers,
+} from '@/engine/modules/index-column/atom.actions';
 import { ActionType as MemoActionType } from '@/engine/modules/memo/actions';
-import { memoReducers } from '@/engine/modules/memo/atom.actions';
+import {
+  actions as memoActions,
+  memoReducers,
+} from '@/engine/modules/memo/atom.actions';
 import { ActionType as RelationshipActionType } from '@/engine/modules/relationship/actions';
-import { relationshipReducers } from '@/engine/modules/relationship/atom.actions';
+import {
+  actions as relationshipActions,
+  relationshipReducers,
+} from '@/engine/modules/relationship/atom.actions';
 import { ActionType as SettingsActionType } from '@/engine/modules/settings/actions';
-import { settingsReducers } from '@/engine/modules/settings/atom.actions';
+import {
+  actions as settingsActions,
+  settingsReducers,
+} from '@/engine/modules/settings/atom.actions';
 import { ActionType as TableActionType } from '@/engine/modules/table/actions';
-import { tableReducers } from '@/engine/modules/table/atom.actions';
+import {
+  actions as tableActions,
+  tableReducers,
+} from '@/engine/modules/table/atom.actions';
 import { ActionType as TableColumnActionType } from '@/engine/modules/table-column/actions';
-import { tableColumnReducers } from '@/engine/modules/table-column/atom.actions';
+import {
+  actions as tableColumnActions,
+  tableColumnReducers,
+} from '@/engine/modules/table-column/atom.actions';
 import { ActionType as TableGroupActionType } from '@/engine/modules/table-group/actions';
-import { tableGroupReducers } from '@/engine/modules/table-group/atom.actions';
-import { createStore } from '@/engine/store';
+import {
+  actions as tableGroupActions,
+  tableGroupReducers,
+} from '@/engine/modules/table-group/atom.actions';
 
 const allActionTypes = new Set<string>([
   ...Object.values(EditorActionType),
@@ -73,9 +98,18 @@ const allActionTypes = new Set<string>([
 ]);
 
 const atomActionTypes = new Set<string>(
-  Object.values(actions)
-    .map((creator: any) => creator?.type)
-    .filter((type): type is string => typeof type === 'string')
+  [
+    dictionaryActions,
+    editorActions,
+    indexActions,
+    indexColumnActions,
+    memoActions,
+    relationshipActions,
+    settingsActions,
+    tableActions,
+    tableColumnActions,
+    tableGroupActions,
+  ].flatMap(barrel => Object.values(barrel).map(creator => creator.type))
 );
 
 const READONLY_IGNORED = [
@@ -91,48 +125,6 @@ const READONLY_IGNORED = [
   'settings.changeBracketType',
   'settings.changeNameViewMode',
 ];
-
-describe('actions registry', () => {
-  it('is frozen', () => {
-    expect(Object.isFrozen(actions)).toBe(true);
-  });
-
-  it('merges the atom and generator creators of every module', () => {
-    // atom creators
-    expect(typeof actions.addMemoAction).toBe('function');
-    expect(typeof actions.addTableAction).toBe('function');
-    expect(typeof actions.addColumnAction).toBe('function');
-    expect(typeof actions.addRelationshipAction).toBe('function');
-    expect(typeof actions.addIndexAction).toBe('function');
-    expect(typeof actions.addIndexColumnAction).toBe('function');
-    expect(typeof actions.changeDatabaseNameAction).toBe('function');
-    expect(typeof actions.loadJsonAction).toBe('function');
-    // generator creators
-    expect(typeof actions.addMemoAction$).toBe('function');
-    expect(typeof actions.addTableAction$).toBe('function');
-    expect(typeof actions.loadJsonAction$).toBe('function');
-    expect(typeof actions.changeZoomLevelAction$).toBe('function');
-  });
-
-  it('every atom creator produces an action its reducer understands', () => {
-    const action = actions.addMemoAction({
-      id: 'm1',
-      ui: { x: 1, y: 2, zIndex: 3 },
-    });
-
-    expect(action).toEqual({ type: 'memo.add', payload: action.payload });
-    expect(String(actions.addMemoAction)).toBe('memo.add');
-
-    const store = createStore({
-      toWidth: text => text.length * 10,
-      clock: new Clock(),
-    });
-    store.dispatchSync(action);
-
-    expect(store.state.doc.memoIds).toEqual(['m1']);
-    store.destroy();
-  });
-});
 
 describe('ChangeActionTypes', () => {
   it('has no duplicates', () => {

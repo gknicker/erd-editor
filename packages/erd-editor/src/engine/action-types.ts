@@ -11,85 +11,52 @@ import {
   ActionMap as DictionaryActionMap,
   ActionType as DictionaryActionType,
 } from '@/engine/modules/dictionary/actions';
-import { actions as dictionaryActions } from '@/engine/modules/dictionary/atom.actions';
-import { actions$ as dictionaryActions$ } from '@/engine/modules/dictionary/generator.actions';
 import {
   ActionMap as EditorActionMap,
   ActionType as EditorActionType,
 } from '@/engine/modules/editor/actions';
-import { actions as editorActions } from '@/engine/modules/editor/atom.actions';
-import { actions$ as editorActions$ } from '@/engine/modules/editor/generator.actions';
 import {
   ActionMap as IndexActionMap,
   ActionType as IndexActionType,
 } from '@/engine/modules/index/actions';
-import { actions as indexActions } from '@/engine/modules/index/atom.actions';
-import { actions$ as indexActions$ } from '@/engine/modules/index/generator.actions';
 import {
   ActionMap as IndexColumnActionMap,
   ActionType as IndexColumnActionType,
 } from '@/engine/modules/index-column/actions';
-import { actions as indexColumnActions } from '@/engine/modules/index-column/atom.actions';
-import { actions$ as indexColumnActions$ } from '@/engine/modules/index-column/generator.actions';
 import {
   ActionMap as MemoActionMap,
   ActionType as MemoActionType,
 } from '@/engine/modules/memo/actions';
-import { actions as memoActions } from '@/engine/modules/memo/atom.actions';
-import { actions$ as memoActions$ } from '@/engine/modules/memo/generator.actions';
 import {
   ActionMap as RelationshipActionMap,
   ActionType as RelationshipActionType,
 } from '@/engine/modules/relationship/actions';
-import { actions as relationshipActions } from '@/engine/modules/relationship/atom.actions';
-import { actions$ as relationshipActions$ } from '@/engine/modules/relationship/generator.actions';
 import {
   ActionMap as SettingsActionMap,
   ActionType as SettingsActionType,
   CodeSettingLocks,
 } from '@/engine/modules/settings/actions';
-import { actions as settingsActions } from '@/engine/modules/settings/atom.actions';
-import { actions$ as settingsActions$ } from '@/engine/modules/settings/generator.actions';
 import {
   ActionMap as TableActionMap,
   ActionType as TableActionType,
 } from '@/engine/modules/table/actions';
-import { actions as tableActions } from '@/engine/modules/table/atom.actions';
-import { actions$ as tableActions$ } from '@/engine/modules/table/generator.actions';
 import {
   ActionMap as TableColumnActionMap,
   ActionType as TableColumnActionType,
 } from '@/engine/modules/table-column/actions';
-import { actions as tableColumnActions } from '@/engine/modules/table-column/atom.actions';
-import { actions$ as tableColumnActions$ } from '@/engine/modules/table-column/generator.actions';
 import {
   ActionMap as TableGroupActionMap,
   ActionType as TableGroupActionType,
 } from '@/engine/modules/table-group/actions';
-import { actions as tableGroupActions } from '@/engine/modules/table-group/atom.actions';
-import { actions$ as tableGroupActions$ } from '@/engine/modules/table-group/generator.actions';
 import { arrayHas } from '@/utils/arrayHas';
 
-export type Actions = typeof editorActions &
-  typeof editorActions$ &
-  typeof indexActions &
-  typeof indexActions$ &
-  typeof indexColumnActions &
-  typeof indexColumnActions$ &
-  typeof memoActions &
-  typeof memoActions$ &
-  typeof relationshipActions &
-  typeof relationshipActions$ &
-  typeof settingsActions &
-  typeof settingsActions$ &
-  typeof tableActions &
-  typeof tableActions$ &
-  typeof tableColumnActions &
-  typeof tableColumnActions$ &
-  typeof tableGroupActions &
-  typeof tableGroupActions$ &
-  typeof dictionaryActions &
-  typeof dictionaryActions$;
+/*
+ * The action classification lists, kept apart from the creator barrels. A
+ * store needs these strings to route what it dispatches, and a module that
+ * also merged every creator evaluated each generator action, the four schema
+ * importers behind them included, in any graph that built a store: the
+ * export-png worker's among them.
+ */
 
 export type RootActionMap = EditorActionMap &
   TableActionMap &
@@ -103,29 +70,6 @@ export type RootActionMap = EditorActionMap &
   DictionaryActionMap;
 
 export type ActionType = keyof RootActionMap;
-
-export const actions: Actions = Object.freeze({
-  ...editorActions,
-  ...editorActions$,
-  ...indexActions,
-  ...indexActions$,
-  ...indexColumnActions,
-  ...indexColumnActions$,
-  ...memoActions,
-  ...memoActions$,
-  ...relationshipActions,
-  ...relationshipActions$,
-  ...settingsActions,
-  ...settingsActions$,
-  ...tableActions,
-  ...tableActions$,
-  ...tableColumnActions,
-  ...tableColumnActions$,
-  ...tableGroupActions,
-  ...tableGroupActions$,
-  ...dictionaryActions,
-  ...dictionaryActions$,
-});
 
 export const ChangeActionTypes: ReadonlyArray<ActionType> = [
   // table

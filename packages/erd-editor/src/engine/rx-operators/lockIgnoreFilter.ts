@@ -2,7 +2,7 @@ import { isSettingLocked } from '@dineug/erd-editor-schema';
 import { AnyAction } from '@dineug/r-html';
 import { Observable } from 'rxjs';
 
-import { LockSettingActionTypes } from '@/engine/actions';
+import { LockSettingActionTypes } from '@/engine/action-types';
 import { notEmptyActions } from '@/engine/rx-operators/notEmptyActions';
 
 /**

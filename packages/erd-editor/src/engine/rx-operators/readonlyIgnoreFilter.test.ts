@@ -7,7 +7,7 @@ import {
   EditStateOpenActionTypes,
   opensEditDialog,
   ReadonlyIgnoreActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import { readonlyIgnoreFilter } from '@/engine/rx-operators/readonlyIgnoreFilter';
 import { Tag } from '@/engine/tag';
 

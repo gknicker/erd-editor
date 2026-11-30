@@ -64,7 +64,7 @@ import {
   EditStateOpenActionTypes,
   opensEditDialog,
   ReadonlyIgnoreActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import { documentJsonOf } from '@/engine/documentJson';
 import {
   changeDrawTableGroupAction,

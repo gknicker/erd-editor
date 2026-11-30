@@ -4,7 +4,7 @@ import { createTestAppContext } from '@/__test-utils__';
 import { seedFindDocument } from '@/__test-utils__/findSeed';
 import type { AppContext } from '@/components/appContext';
 import { NameViewMode, Show } from '@/constants/schema';
-import { ChangeActionTypes } from '@/engine/actions';
+import { ChangeActionTypes } from '@/engine/action-types';
 import { ActionType as EditorActionType } from '@/engine/modules/editor/actions';
 import { ActionType as IndexActionType } from '@/engine/modules/index/actions';
 import {

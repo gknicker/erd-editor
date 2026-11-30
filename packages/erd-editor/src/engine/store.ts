@@ -1,7 +1,7 @@
 import { createSchema } from '@dineug/erd-editor-schema';
 import { createStore as runStore, Store as StoreType } from '@dineug/r-html';
 
-import { RootActionMap } from '@/engine/actions';
+import { RootActionMap } from '@/engine/action-types';
 import { EngineContext } from '@/engine/context';
 import { dictionaryReducers } from '@/engine/modules/dictionary/atom.actions';
 import { editorReducers } from '@/engine/modules/editor/atom.actions';

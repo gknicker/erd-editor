@@ -9,7 +9,7 @@ import { createTestAppContext } from '@/__test-utils__';
 import { FIND_SEED, seedFindDocument } from '@/__test-utils__/findSeed';
 import type { AppContext } from '@/components/appContext';
 import { ColumnOption, RelationshipType } from '@/constants/schema';
-import { ChangeActionTypes, HistoryActionTypes } from '@/engine/actions';
+import { ChangeActionTypes, HistoryActionTypes } from '@/engine/action-types';
 import { addDictionaryAction } from '@/engine/modules/dictionary/atom.actions';
 import { addRelationshipAction } from '@/engine/modules/relationship/atom.actions';
 import {

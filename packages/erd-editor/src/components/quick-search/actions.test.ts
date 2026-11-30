@@ -50,7 +50,7 @@ import {
   Show,
 } from '@/constants/schema';
 import { TablePlacement } from '@/constants/tablePlacement';
-import { ChangeActionTypes } from '@/engine/actions';
+import { ChangeActionTypes } from '@/engine/action-types';
 import { addDictionaryAction } from '@/engine/modules/dictionary/atom.actions';
 import {
   changeOpenMapAction,

@@ -8,7 +8,7 @@ import {
   mergeBatchVersions,
   ReplicaActionTypes,
   ReplicaChangeActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import { slotOf } from '@/engine/clock';
 import {
   createEngineContext,

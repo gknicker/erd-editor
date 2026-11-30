@@ -10,7 +10,7 @@ import {
   CodeSettingLockActionTypes,
   SharedActionTypes,
   SharedFollowingActionTypes,
-} from '@/engine/actions';
+} from '@/engine/action-types';
 import {
   endScreenSettingsAction,
   getLWWAction,

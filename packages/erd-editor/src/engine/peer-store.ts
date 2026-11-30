@@ -5,7 +5,7 @@ import {
   compositionActionsFlat,
 } from '@dineug/r-html';
 
-import { ChangeActionTypes, StreamActionTypes } from '@/engine/actions';
+import { ChangeActionTypes, StreamActionTypes } from '@/engine/action-types';
 import { createEngineContext } from '@/engine/context';
 import { createHistory, type History } from '@/engine/history';
 import {

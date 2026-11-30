@@ -21,7 +21,7 @@ import {
   NameViewMode,
   Show,
 } from '@/constants/schema';
-import { ChangeActionTypes, SharedActionTypes } from '@/engine/actions';
+import { ChangeActionTypes, SharedActionTypes } from '@/engine/action-types';
 import { Clock } from '@/engine/clock';
 import {
   addDictionaryAction,
