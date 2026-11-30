@@ -1,7 +1,7 @@
 import { css } from '@dineug/r-html';
 
+import { TextFontFamily } from '@/constants/fonts';
 import { floatingShadow } from '@/styles/elevation.styles';
-import { TextFontFamily } from '@/styles/fonts.styles';
 
 /** The height of one domain in the list. */
 export const OPTION_HEIGHT = 26;

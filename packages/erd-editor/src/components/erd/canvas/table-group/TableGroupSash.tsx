@@ -10,8 +10,8 @@ import {
   holdSceneCursor,
   type ScenePointerEvent,
 } from '@/components/erd/canvas/sceneTokens';
-import { SASH_SIZE } from '@/components/primitives/sash/Sash.styles';
 import {
+  SASH_SIZE,
   TABLE_GROUP_MIN_HEIGHT,
   TABLE_GROUP_MIN_WIDTH,
 } from '@/constants/layout';

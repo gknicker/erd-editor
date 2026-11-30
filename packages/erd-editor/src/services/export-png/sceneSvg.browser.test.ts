@@ -9,10 +9,10 @@ import { Text } from 'konva/lib/shapes/Text';
 import { Stage } from 'konva/lib/Stage';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 
+import { CodeFontFamily, TextFontFamily } from '@/constants/fonts';
 import { CELL_FONT_SIZE } from '@/constants/layout';
 import { TRANSPARENT_BACKGROUND } from '@/services/export-png/exportTheme';
 import { toPaint, toSceneSvg } from '@/services/export-png/sceneSvg';
-import { CodeFontFamily, TextFontFamily } from '@/styles/fonts.styles';
 
 // One kind at a time: each node is built as the scene builds it, written, and
 // read back through the browser's own svg parser.

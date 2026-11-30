@@ -8,9 +8,9 @@ import type { Rect as KonvaRect } from 'konva/lib/shapes/Rect';
 import type { Text } from 'konva/lib/shapes/Text';
 import type { Stage } from 'konva/lib/Stage';
 
+import { TextFontFamily } from '@/constants/fonts';
 import { CELL_FONT_SIZE } from '@/constants/layout';
 import type { Rect } from '@/konva/scene/metrics';
-import { TextFontFamily } from '@/styles/fonts.styles';
 
 /** The seven node kinds the scene is built of, by the class name konva gives each. */
 export const SVG_NODE_KINDS = [

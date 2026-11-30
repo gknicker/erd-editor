@@ -39,6 +39,7 @@ import {
   TABLE_RADIUS,
   type VisualizationState,
 } from '@/components/visualization/visualizationView';
+import { TextFontFamily } from '@/constants/fonts';
 import { NameViewMode } from '@/constants/schema';
 import { addRelationshipAction } from '@/engine/modules/relationship/atom.actions';
 import { toNameViewModeAction } from '@/engine/modules/settings/atom.actions';
@@ -53,7 +54,6 @@ import {
 } from '@/engine/modules/table-column/atom.actions';
 import { createI18n, type I18n } from '@/i18n/translate';
 import { renderScene } from '@/konva/scene/renderScene';
-import { TextFontFamily } from '@/styles/fonts.styles';
 import type { Theme } from '@/themes/tokens';
 import { CURSOR_GRABBING } from '@/utils/stageCursor';
 

@@ -24,7 +24,7 @@ import {
   TABLE_RADIUS,
   type VisualizationState,
 } from '@/components/visualization/visualizationView';
-import { TextFontFamily } from '@/styles/fonts.styles';
+import { TextFontFamily } from '@/constants/fonts';
 
 export type VisualizationSceneProps = {
   graph: Visualization;

@@ -6,6 +6,7 @@ import { server } from 'vite-plus/test/browser/context';
 
 import { menus as headerMenus } from '@/components/schema-sql/schema-sql-context-menu/menus/headerMenus';
 import { menus as statementsMenus } from '@/components/schema-sql/schema-sql-context-menu/menus/statementsMenus';
+import { TextFontFamily } from '@/constants/fonts';
 import {
   COLUMN_MIN_WIDTH,
   SCHEMA_SQL_PANEL_WIDTH,
@@ -15,7 +16,6 @@ import { LocaleCodeList } from '@/i18n/locales';
 import { en } from '@/i18n/messages/en';
 import { messagesOf } from '@/i18n/messages/index';
 import type { PlainMessageKey } from '@/i18n/translate';
-import { TextFontFamily } from '@/styles/fonts.styles';
 import { createText } from '@/utils/text';
 
 /** The placeholders an empty cell shows, in a column no wider than COLUMN_MIN_WIDTH, picked by prefix as messages.test.ts picks them. */
