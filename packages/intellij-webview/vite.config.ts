@@ -39,6 +39,9 @@ export default defineConfig({
     modulePreload: false,
     rolldownOptions: {
       output: {
+        // One page bundle: the IDE reads its files from disk, so a split would
+        // save nothing, and its scheme handler fails a worker's import().
+        codeSplitting: false,
         hashCharacters: 'hex',
         entryFileNames: 'static/js/bundle.[hash:8].js',
         chunkFileNames: 'static/js/[name].[hash:8].js',

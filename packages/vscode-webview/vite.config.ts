@@ -43,6 +43,9 @@ export default defineConfig({
     modulePreload: false,
     rolldownOptions: {
       output: {
+        // One page bundle: the webview reads its files from disk, so a split
+        // would save nothing (AGENTS.md).
+        codeSplitting: false,
         hashCharacters: 'hex',
         entryFileNames: 'static/js/bundle.[hash:8].js',
         chunkFileNames: 'static/js/[name].[hash:8].js',

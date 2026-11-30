@@ -148,6 +148,27 @@ const typeInputs: TaskInput[] = [
   '!**/*.tsbuildinfo',
 ];
 
+/**
+ * Fails the build where a script other than main.js is emitted. Obsidian
+ * installs main.js, manifest.json and styles.css alone, so a chunk split off
+ * for a dynamic import, or shared between two, never reaches a vault.
+ */
+function singleMainJs(): Plugin {
+  return {
+    name: 'single-main-js',
+    generateBundle(_, bundle) {
+      const extra = Object.values(bundle).filter(
+        output => output.type === 'chunk' && output.fileName !== 'main.js'
+      );
+      if (extra.length) {
+        this.error(
+          `main.js would load ${extra.map(output => output.fileName).join(', ')}, which Obsidian never installs`
+        );
+      }
+    },
+  };
+}
+
 export default defineConfig({
   // manifest.json and styles.css are emitted by pluginFiles; nothing else is static.
   publicDir: false,
@@ -156,6 +177,7 @@ export default defineConfig({
     base64InlineWorkers(),
     pluginFiles(),
     noBrowserExternal(),
+    singleMainJs(),
   ],
 
   worker: {
@@ -184,7 +206,9 @@ export default defineConfig({
         ...builtinModules,
         ...builtinModules.map(name => `node:${name}`),
       ],
-      output: { exports: 'default' },
+      // One file: Obsidian installs main.js alone, and singleMainJs fails a
+      // build that splits.
+      output: { exports: 'default', codeSplitting: false },
     },
   },
 

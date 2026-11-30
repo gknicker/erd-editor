@@ -41,7 +41,7 @@ Deltas from root § Making a Change.
 | `src/__test-utils__/hub.ts` | `createHubHarness` (registry and handler on a memory disk and vault double), `FakeTab`, connection doubles, `servePeer` (shipping `serveConnection` on a real socket) |
 | `src/__test-utils__/imports.ts` | `imports`: the modules a source names, type-only ones marked, for the two import specs |
 | `src/__test-utils__/diagram.ts` | `createDiagram` (a headless `PeerStore` from `erd-editor`'s `peer.js`: a tab's editor and replica, or an agent), `usersDiagram`, `removeTable`, `receiveAll`, `shownTable` |
-| `vite.config.ts` / `vitest.config.ts` | CommonJS library build: `inlineUrlWorkers`, `base64InlineWorkers`, `pluginFiles`, `noBrowserExternal`, `run.tasks.build` / `.test`; Vitest in Node, coverage (Testing Requirements) |
+| `vite.config.ts` / `vitest.config.ts` | CommonJS library build: `inlineUrlWorkers`, `base64InlineWorkers`, `pluginFiles`, `noBrowserExternal`, `singleMainJs` with `codeSplitting: false` (Obsidian installs `main.js`, `manifest.json` and `styles.css` alone, so a chunk split off for a dynamic import, and the runtime chunk `main.js` would then require, never reach a vault), `run.tasks.build` / `.test`; Vitest in Node, coverage (Testing Requirements) |
 | `manifest.json` / `versions.json` | Plugin metadata; the release repository copies both to its root |
 | `styles.css` | Tab layout, containment override |
 | `e2e/smoke.mjs`, `e2e/mcp.mjs` | The smoke; its MCP client (JSON-RPC lines over the server's stdio) |
