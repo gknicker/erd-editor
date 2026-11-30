@@ -23,6 +23,9 @@ const isCatalogOnly = (file: string) =>
 describe.each([
   'components/appContext.ts',
   'engine/action-types.ts',
+  // engine.js: rolldown chunks by what an entry reaches, not by what it runs,
+  // so one importer in reach lands every parser in the replica's chunk.
+  'engine/index.ts',
   'engine/store.ts',
   'engine/rx-store.ts',
   // engine/shared-store.ts is left out: it dispatches the load and screen

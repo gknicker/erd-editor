@@ -15,8 +15,11 @@ import {
   type InjectEngineContext,
   type ReplicaEngineContext,
 } from '@/engine/context';
-import { changeViewportAction } from '@/engine/modules/editor/atom.actions';
-import { initialLoadJsonAction$ } from '@/engine/modules/editor/generator.actions';
+import {
+  changeViewportAction,
+  initialClearAction,
+  initialLoadJsonAction,
+} from '@/engine/modules/editor/atom.actions';
 import { actionsFilter } from '@/engine/rx-operators';
 import { createStore } from '@/engine/store';
 import { createHooks } from '@/engine/store-hooks';
@@ -116,7 +119,12 @@ export function createReplicationStore(
   // finds them in.
   const setInitialValue = (value: string) => {
     baseline = null;
-    store.dispatchSync(initialLoadJsonAction$(toLoadValue(value)));
+    // The two atom actions initialLoadJsonAction$ yields, dispatched as they
+    // are: its module holds the schema importers, which a replica never runs.
+    store.dispatchSync([
+      initialClearAction(),
+      initialLoadJsonAction({ value: toLoadValue(value) }),
+    ]);
   };
 
   const dispatchSync = (actions: Array<AnyAction> | AnyAction) => {
