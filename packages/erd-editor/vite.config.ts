@@ -43,6 +43,10 @@ export default defineConfig({
         'engine/index': './src/engine/index.ts',
         'peer/index': './src/peer/index.ts',
         svg: './src/svg.ts',
+        // Imported by nothing here: the hosts that bundle one page swap it in
+        // for loadGenerators.js, through tools/vite/inline-twin.ts.
+        'components/generator-code/loadGenerators.inline':
+          './src/components/generator-code/loadGenerators.inline.ts',
       },
       formats: ['es'],
     },

@@ -62,8 +62,12 @@ describe("a readonly editor's Code Generator tab over a document with its locks 
   it('rewrites the code on this screen for the language, the database, both name cases and the bracket, the document and a peer keeping theirs', async () => {
     const editor = await openReadonlyEditor();
     await editor.openTab('Code Generator');
-    const opened = codeOf(editor);
-    expect(opened).toContain('export interface Users {');
+    // The panel receives its generators after the tab draws, not with it.
+    const opened = await vi.waitFor(() => {
+      const code = codeOf(editor);
+      expect(code).toContain('export interface Users {');
+      return code;
+    });
     // Each pick rewrites the code the one before left, in a way only it writes.
     const steps: Array<[id: string, value: number, writes: string]> = [
       ['generator-code-language', Language.Doctrine, '#[ORM\\Entity]'],
@@ -124,7 +128,11 @@ describe("a readonly editor's Code Generator tab over a document with its locks 
     const editor = await openReadonlyEditor();
     await editor.openTab('Code Generator');
     await choose(editor, 'generator-code-language', Language.Kotlin);
-    const shown = codeOf(editor);
+    const shown = await vi.waitFor(() => {
+      const code = codeOf(editor);
+      expect(code).toMatch(/\bclass\b/);
+      return code;
+    });
     const writeText = vi
       .spyOn(navigator.clipboard, 'writeText')
       .mockResolvedValue(undefined);

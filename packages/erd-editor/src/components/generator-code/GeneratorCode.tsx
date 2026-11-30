@@ -14,6 +14,7 @@ import GeneratorCodeContextMenu from '@/components/generator-code/generator-code
 import GeneratorCodeOptions from '@/components/generator-code/generator-code-options/GeneratorCodeOptions';
 import { generatorCodeViewOf } from '@/components/generator-code/generatorCodeView';
 import { codeFileExtension } from '@/components/generator-code/languageSettings';
+import { loadGenerators } from '@/components/generator-code/loadGenerators';
 import { useI18n } from '@/components/localeContext';
 import CodeBlock from '@/components/primitives/code-block/CodeBlock';
 import { useContextMenuRootProvider } from '@/components/primitives/context-menu/context-menu-root/contextMenuRootContext';
@@ -28,10 +29,6 @@ import { useUnmounted } from '@/hooks/useUnmounted';
 import { arrayHas } from '@/utils/arrayHas';
 import { copyToClipboard } from '@/utils/clipboard';
 import { exportCode } from '@/utils/file/exportFile';
-import {
-  createGeneratorCode,
-  createGeneratorCodeTable,
-} from '@/utils/generator-code';
 
 /**
  * The settings the code is written from. A document edit writes it again only
@@ -64,21 +61,39 @@ const GeneratorCode: FC<GeneratorCodeProps> = (props, ctx) => {
     code: '',
   });
 
+  let unmounted = false;
+  addUnsubscribe(() => {
+    unmounted = true;
+  });
+
+  // Every call waits on the one load, whose callbacks run in the order they
+  // were added, and reads the store when it runs: the latest state wins.
   const setCode = () => {
-    const { store } = app.value;
+    loadGenerators().then(
+      ({ createGeneratorCode, createGeneratorCodeTable }) => {
+        if (unmounted) return;
+        const { store } = app.value;
 
-    if (props.tableId) {
-      const { collections } = store.state;
-      const table = query(collections)
-        .collection('tableEntities')
-        .selectById(props.tableId);
+        if (props.tableId) {
+          const { collections } = store.state;
+          const table = query(collections)
+            .collection('tableEntities')
+            .selectById(props.tableId);
 
-      if (table) {
-        state.code = createGeneratorCodeTable(store.state, table);
+          if (table) {
+            state.code = createGeneratorCodeTable(store.state, table);
+          }
+        } else {
+          state.code = createGeneratorCode(store.state);
+        }
+      },
+      error => {
+        console.warn(
+          '[generator-code] the generators could not be loaded',
+          error
+        );
       }
-    } else {
-      state.code = createGeneratorCode(store.state);
-    }
+    );
   };
 
   const handleCopy = () => {
