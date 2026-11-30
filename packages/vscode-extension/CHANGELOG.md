@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The editor ships less code: the background workers that hold the open document and export PNG
+  images no longer carry the diagram importers, and syntax highlighting prepares a language's
+  grammar the first time a panel shows it, rather than all of them at once.
+
 ## [4.3.1] - 2026-11-26
 
 ### Added

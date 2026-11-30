@@ -168,6 +168,15 @@ A row that names an `AGENTS.md` has a nested file of rules for that directory. O
 - **Vendor data types live in `constants/sql/dataType/`.** It lists each vendor's types with their `primitiveType`, the column cell's data type hints and the category the code generators fall back to. `generator-code/columnTypes.ts` reads a type by name first, so a type a list adds reaches the generators through its category unless the classifier or a generator has a rule for its name (`src/utils/generator-code/AGENTS.md` for the classifier and the shared rules, the generator's note under `src/utils/generator-code/notes/` for its own).
 - **Keep the parser's type lists in step.** `schema-sql-parser`'s `src/parser/dataType/` keeps a list per vendor, which its `helper.ts` merges into the one set its parser matches type names against, word by word. No test pins the two, so a type added or renamed in one goes into the other (`packages/schema-sql-parser/AGENTS.md`).
 
+## Open Size Work
+
+Evaluated and left undone, each with what stands in the way. Measure a change with `pnpm consumer-cost --json` before it and `--compare` after.
+
+- **Schema importers on demand.** The SQL, DBML, AML and GraphQL importers and `graphql` load with the page. They run synchronously inside the import actions of `editor/generator.actions.ts`, which `peer.js` exposes and `mcp-server` dispatches, so a dynamic `import()` cannot go there. The way is parsing in the editor's import path before it dispatches, with the synchronous actions kept for the peer; the peer parity specs and one undo entry per import have to hold. The viewer reaches them through `initialLoadJsonAction$`, which could dispatch its two atom actions as `replication-store.ts` does.
+- **Workers in the editor's umd file.** Most of `erd-editor.umd.js` is ELK's and shiki's worker source, inlined as data urls because a SharedWorker must be same origin and the file is served from a CDN. A loader that fetches a sibling worker file and starts it from a blob url would defer them, but needs a fallback for `file://` and offline hosts and an e2e spec for the CDN path.
+- **Precompiled grammars**, waiting on the browser floor: `@shikijs/langs-precompiled` with `createJavaScriptRawEngine` drops the regex transpiler from the shiki worker, but its grammars are regex literals with the `v` flag and it requires ES2024, above `BROWSER_TARGET`, where every grammar would fail to parse and panels would show plain text.
+- **Export worker leftovers**, small or risky: lucide's icon map beyond the icons the scene draws, konva's `Tween` (`konvaFlip.ts`) and `DragAndDrop`, and r-html's HTML and DOM runtime.
+
 ## Dependencies
 
 ### Internal
